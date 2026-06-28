@@ -1,0 +1,58 @@
+;SetupMgrTag
+; Windows XP fully-unattended answer file (read from A:\WINNT.SIF on the
+; install floppy). Derived from dockur/windows' generated WINNT.SIF, adapted
+; for the floppy / no-$OEM$ / IDE-disk path used by provision.sh.
+; Placeholders <NAME> are substituted by lib/winvm-lib.sh.
+[Data]
+    AutoPartition=1
+    MsDosInitiated="0"
+    UnattendedInstall="Yes"
+    AutomaticUpdates="No"
+
+[Unattended]
+    UnattendMode=FullUnattended
+    UnattendSwitch="Yes"
+    OemSkipEula="Yes"
+    OemPreinstall="No"
+    FileSystem=ConvertNTFS
+    WaitForReboot="No"
+    DriverSigningPolicy="Ignore"
+    NonDriverSigningPolicy="Ignore"
+    Repartition=Yes
+    Hibernation="No"
+
+[GuiUnattended]
+    AdminPassword="@PASSWORD@"
+    EncryptedAdminPassword=No
+    OEMSkipRegional=1
+    OemSkipWelcome=1
+    TimeZone=@TIMEZONE@
+    AutoLogon=Yes
+    AutoLogonCount=@AUTOLOGONCOUNT@
+
+[UserData]
+    ProductKey=@KEY@
+    FullName="@USERNAME@"
+    OrgName="@ORG@"
+    ComputerName=@COMPUTERNAME@
+
+[Identification]
+    JoinWorkgroup=WORKGROUP
+
+[Networking]
+    InstallDefaultComponents=Yes
+
+[Display]
+    BitsPerPel=32
+    XResolution=@WIDTH@
+    YResolution=@HEIGHT@
+    Vrefresh=60
+
+[TerminalServices]
+    AllowConnections=1
+
+; Runs once at first (auto-logged-in) boot: open the firewall for RDP so the
+; VM is reachable on 3389 without touching the console.
+[GuiRunOnce]
+    "cmd /c netsh firewall set service type=remotedesktop mode=enable"
+    "cmd /c netsh firewall set portopening protocol=tcp port=3389 name=RDP mode=enable"

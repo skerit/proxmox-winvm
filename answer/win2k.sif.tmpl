@@ -1,0 +1,44 @@
+;SetupMgrTag
+; Windows 2000 Professional fully-unattended answer file (A:\WINNT.SIF).
+; Win2000 Pro has no Terminal Services / Remote Desktop (server-only), so reach
+; it via the Proxmox console / VNC rather than RDP.
+[Data]
+    AutoPartition=1
+    MsDosInitiated="0"
+    UnattendedInstall="Yes"
+
+[Unattended]
+    UnattendMode=FullUnattended
+    UnattendSwitch="Yes"
+    OemSkipEula="Yes"
+    OemPreinstall="No"
+    FileSystem=ConvertNTFS
+    Repartition=Yes
+    DriverSigningPolicy="Ignore"
+    NonDriverSigningPolicy="Ignore"
+
+[GuiUnattended]
+    AdminPassword="@PASSWORD@"
+    OEMSkipRegional=1
+    OemSkipWelcome=1
+    TimeZone=@TIMEZONE@
+    AutoLogon=Yes
+    AutoLogonCount=@AUTOLOGONCOUNT@
+
+[UserData]
+    ProductKey=@KEY@
+    FullName="@USERNAME@"
+    OrgName="@ORG@"
+    ComputerName=@COMPUTERNAME@
+
+[Identification]
+    JoinWorkgroup=WORKGROUP
+
+[Networking]
+    InstallDefaultComponents=Yes
+
+[Display]
+    BitsPerPel=32
+    XResolution=@WIDTH@
+    YResolution=@HEIGHT@
+    Vrefresh=60
